@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">📈 Dalal Street Alerts</div>
+    <div class="status"><span id="market"></span> · <span id="lastRun">never checked</span></div>
+  </header>
+
+  <nav>
+    <button class="tab active" data-tab="watch">Watchlist</button>
+    <button class="tab" data-tab="ai">✨ Ask AI</button>
+    <button class="tab" data-tab="bulk">Bulk</button>
+    <button class="tab" data-tab="log">Alerts</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </nav>
+
+  <!-- Watchlist -->
+  <section id="watch" class="panel active">
+    <form id="addForm">
+      <div class="row">
+        <input id="symbol" placeholder="Symbol e.g. RELIANCE" autocomplete="off" required />
+        <select id="exchange" title="Exchange">
+          <option value="NS">NSE</option>
+          <option value="BO">BSE</option>
+        </select>
+      </div>
+      <div class="row">
+        <select id="cond"></select>
+        <input id="target" type="number" step="any" min="0" placeholder="Value" required />
+        <button type="submit" id="addBtn">Add</button>
+      </div>
+      <div id="formMsg" class="msg"></div>
+    </form>
+
+    <div class="listHead">
+      <span id="count">0 stocks</span>
+      <button id="checkNow" class="ghost">⟳ Check now</button>
+    </div>
+    <ul id="list"></ul>
+    <p id="empty" class="empty">No stocks yet. Add one above, or paste a list under <b>Bulk add</b>.</p>
+  </section>
+
+  <!-- Ask AI: plain English -> streamed, schema-validated JSON -> alerts -->
+  <section id="ai" class="panel">
+    <div class="row">
+      <select id="aiProvider" title="Model provider">
+        <option value="gemini">Gemini (cloud)</option>
+        <option value="ollama">Ollama (local)</option>
+      </select>
+      <input id="aiModel" list="aiModels" placeholder="model name" />
+      <datalist id="aiModels"></datalist>
+    </div>
+    <div class="row" id="aiKeyRow">
+      <input id="aiKey" type="password" placeholder="Gemini API key (saved only in this browser)" autocomplete="off" />
+    </div>
+    <label class="check small"><input type="checkbox" id="aiNative" checked /> Enforce the JSON schema at the model (structured output)</label>
+    <textarea id="aiPrompt" rows="3" placeholder="e.g. Alert me if Infosys drops 3% today, and when Reliance goes below 1250"></textarea>
+    <div class="row">
+      <button id="aiAsk">✨ Ask AI</button>
+      <button id="aiStop" class="ghost" hidden>■ Stop</button>
+      <span class="examples">Try: <a href="#" class="ex">Kotak bank 1700 ke neeche jaaye toh batana</a></span>
+    </div>
+    <div id="aiStatus" class="msg"></div>
+    <div id="aiStreamWrap" hidden>
+      <div class="streamHead"><span>Live model output</span><span id="aiMetrics"></span></div>
+      <pre id="aiStream" class="stream"></pre>
+    </div>
+    <div id="aiResult"></div>
+  </section>
+
+  <!-- Bulk add -->
+  <section id="bulk" class="panel">
+    <p class="hint">One alert per line (or separated by commas):</p>
+    <pre class="hint code">RELIANCE &lt; 1250
+TCS &gt; 4200
+INFY -3%        (falls 3% today)
+HDFCBANK +2%    (rises 2% today)
+ITC 52w 5       (within 5% of 52-week low)
+BSE:SBIN &lt; 750
+NIFTY -1%       (index alerts work too)</pre>
+    <textarea id="bulkText" rows="7" placeholder="Paste your list here…"></textarea>
+    <button id="bulkAdd">Add all</button>
+    <div id="bulkMsg" class="msg"></div>
+  </section>
+
+  <!-- Log -->
+  <section id="log" class="panel">
+    <div class="listHead"><span>Recent alerts</span><button id="clearLog" class="ghost">Clear</button></div>
+    <ul id="logList"></ul>
+    <p id="logEmpty" class="empty">No alerts fired yet.</p>
+  </section>
+
+  <!-- Settings -->
+  <section id="settings" class="panel">
+    <label class="field">Check prices every
+      <select id="interval">
+        <option value="1">1 minute</option>
+        <option value="2">2 minutes</option>
+        <option value="5">5 minutes</option>
+        <option value="15">15 minutes</option>
+        <option value="30">30 minutes</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="marketOnly" /> Only check during market hours (Mon–Fri, 9:15–15:30 IST)</label>
+    <button id="testNotif" class="ghost">Send a test notification</button>
+    <p class="hint">Prices come from Yahoo Finance and may lag the exchange by a minute or so. An alert fires once, then re-arms after the condition stops being true. This is a reminder tool, not investment advice.</p>
+  </section>
+
+  <script src="common.js"></script>
+  <script src="llm.js"></script>
+  <script src="popup.js"></script>
+  <script src="popup-ai.js"></script>
+</body>
+</html>

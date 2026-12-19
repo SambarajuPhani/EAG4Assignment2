@@ -1,0 +1,3 @@
+- **Gemini latency is not typical.** The gemini-3.8-flash run (2026-12-18) happened while Google's API was overloaded: it returned repeated `503 "model is experiencing high demand"` errors, and the runner waited and retried. The latency figures include that queueing, so a normal Flash reply would be roughly 1–3 s. Correctness and JSON validity are not affected.
+- **Free-tier quota.** The Gemini free tier allows 20 requests per model per day. The native run used it all, so the Gemini prompt-only run was cut off and is listed as "not run yet". Rerun it after the quota resets (`node bench/run.js --provider gemini --mode prompt`); the runner merges results.
+- **qwen2.5:7b** ran locally on an RTX 5050 Laptop GPU through Ollama 0.40, after a warm-up call.

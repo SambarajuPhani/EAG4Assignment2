@@ -1,0 +1,636 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5:7b",
+  "mode": "prompt",
+  "ranAt": "2026-12-12T18:02:39.674Z",
+  "price": {
+    "in": 0,
+    "out": 0,
+    "note": "local model, no per-token cost"
+  },
+  "results": [
+    {
+      "id": "T01-simple-below",
+      "request": "Alert me if Reliance falls below 1250",
+      "pass": true,
+      "why": "",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 814,
+      "ttftMs": 34,
+      "inTok": 591,
+      "outTok": 46,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"RELIANCE\",\"exchange\":\"NSE\",\"condition\":\"below\",\"value\":1250}],\"unsupported\":[],\"summary\":\"Alert for Reliance to fall below 1250 rupees\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 813
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "RELIANCE",
+            "exchange": "NSE",
+            "condition": "below",
+            "value": 1250
+          }
+        ],
+        "unsupported": [],
+        "summary": "Alert for Reliance to fall below 1250 rupees"
+      }
+    },
+    {
+      "id": "T02-crosses-above",
+      "request": "Tell me when TCS crosses 4200",
+      "pass": true,
+      "why": "",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 801,
+      "ttftMs": 36,
+      "inTok": 590,
+      "outTok": 45,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"TCS\",\"exchange\":\"NSE\",\"condition\":\"above\",\"value\":4200}],\"unsupported\":[],\"summary\":\"Alert set for TCS to cross above 4200.\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 801
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "TCS",
+            "exchange": "NSE",
+            "condition": "above",
+            "value": 4200
+          }
+        ],
+        "unsupported": [],
+        "summary": "Alert set for TCS to cross above 4200."
+      }
+    },
+    {
+      "id": "T03-day-drop",
+      "request": "Notify me if Infosys drops 3% in a day",
+      "pass": true,
+      "why": "",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 850,
+      "ttftMs": 38,
+      "inTok": 591,
+      "outTok": 48,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"INFY\",\"exchange\":\"NSE\",\"condition\":\"dropPct\",\"value\":3}],\"unsupported\":[],\"summary\":\"You will be notified if INFY drops by 3% or more in a day.\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 850
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "INFY",
+            "exchange": "NSE",
+            "condition": "dropPct",
+            "value": 3
+          }
+        ],
+        "unsupported": [],
+        "summary": "You will be notified if INFY drops by 3% or more in a day."
+      }
+    },
+    {
+      "id": "T04-day-rise",
+      "request": "HDFC Bank up more than 2 percent today, ping me",
+      "pass": true,
+      "why": "",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 843,
+      "ttftMs": 40,
+      "inTok": 593,
+      "outTok": 48,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"HDFCBANK\",\"exchange\":\"NSE\",\"condition\":\"risePct\",\"value\":2}],\"unsupported\":[],\"summary\":\"Alert set for HDFCBANK to rise by more than 2% today.\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 843
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "HDFCBANK",
+            "exchange": "NSE",
+            "condition": "risePct",
+            "value": 2
+          }
+        ],
+        "unsupported": [],
+        "summary": "Alert set for HDFCBANK to rise by more than 2% today."
+      }
+    },
+    {
+      "id": "T05-52w-low",
+      "request": "Let me know when ITC gets within 5% of its 52 week low",
+      "pass": true,
+      "why": "",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 873,
+      "ttftMs": 46,
+      "inTok": 597,
+      "outTok": 50,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"ITC\",\"exchange\":\"NSE\",\"condition\":\"near52Low\",\"value\":5}],\"unsupported\":[],\"summary\":\"Alert for ITC when it is within 5% of its 52-week low.\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 873
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "ITC",
+            "exchange": "NSE",
+            "condition": "near52Low",
+            "value": 5
+          }
+        ],
+        "unsupported": [],
+        "summary": "Alert for ITC when it is within 5% of its 52-week low."
+      }
+    },
+    {
+      "id": "T06-bse",
+      "request": "Watch SBI on BSE, alert me under 750",
+      "pass": false,
+      "why": "missing SBIN|BSE|below 750; got SBI|BSE|below 750",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 837,
+      "ttftMs": 44,
+      "inTok": 593,
+      "outTok": 48,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"SBI\",\"exchange\":\"BSE\",\"condition\":\"below\",\"value\":750}],\"unsupported\":[],\"summary\":\"Alert for SBI on BSE when price is below 750 rupees\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 837
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "SBI",
+            "exchange": "BSE",
+            "condition": "below",
+            "value": 750
+          }
+        ],
+        "unsupported": [],
+        "summary": "Alert for SBI on BSE when price is below 750 rupees"
+      }
+    },
+    {
+      "id": "T07-two-indices",
+      "request": "If Nifty falls 1.5% today alert me, and also if Sensex goes above 90000",
+      "pass": true,
+      "why": "",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 2065,
+      "ttftMs": 48,
+      "inTok": 605,
+      "outTok": 120,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"alerts\": [\n    {\n      \"symbol\": \"NIFTY\",\n      \"exchange\": \"NSE\",\n      \"condition\": \"dropPct\",\n      \"value\": 1.5\n    },\n    {\n      \"symbol\": \"SENSEX\",\n      \"exchange\": \"BSE\",\n      \"condition\": \"above\",\n      \"value\": 90000\n    }\n  ],\n  \"unsupported\": [],\n  \"summary\": \"Alerts set for Nifty drop by 1.5% and Sensex above 90000.\"\n}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 2065
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "NIFTY",
+            "exchange": "NSE",
+            "condition": "dropPct",
+            "value": 1.5
+          },
+          {
+            "symbol": "SENSEX",
+            "exchange": "BSE",
+            "condition": "above",
+            "value": 90000
+          }
+        ],
+        "unsupported": [],
+        "summary": "Alerts set for Nifty drop by 1.5% and Sensex above 90000."
+      }
+    },
+    {
+      "id": "T08-pct-of-current",
+      "request": "Alert me when Wipro is 10% below its current price",
+      "pass": false,
+      "why": "missing WIPRO|NSE|below 225; got WIPRO|NSE|dropPct 10",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 783,
+      "ttftMs": 48,
+      "inTok": 598,
+      "outTok": 44,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"WIPRO\",\"exchange\":\"NSE\",\"condition\":\"dropPct\",\"value\":10}],\"unsupported\":[],\"summary\":\"Alert for 10% drop in WIPRO price\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 783
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "WIPRO",
+            "exchange": "NSE",
+            "condition": "dropPct",
+            "value": 10
+          }
+        ],
+        "unsupported": [],
+        "summary": "Alert for 10% drop in WIPRO price"
+      }
+    },
+    {
+      "id": "T09-three-in-one",
+      "request": "Set alerts: Bharti Airtel below ₹1,800, Maruti above 13,000 and Asian Paints down 4% today",
+      "pass": false,
+      "why": "missing BHARTIARTL|NSE|below 1800; got BAJFINANCE|NSE|below 1800, MARUTI|NSE|above 13000, ASIANPAINT|NSE|dropPct 4",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 1944,
+      "ttftMs": 52,
+      "inTok": 614,
+      "outTok": 113,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"BAJFINANCE\",\"exchange\":\"NSE\",\"condition\":\"below\",\"value\":1800},{\"symbol\":\"MARUTI\",\"exchange\":\"NSE\",\"condition\":\"above\",\"value\":13000},{\"symbol\":\"ASIANPAINT\",\"exchange\":\"NSE\",\"condition\":\"dropPct\",\"value\":4}],\"unsupported\":[],\"summary\":\"Price alerts set for BAJFINANCE below 1800, MARUTI above 13000, and ASIANPAINT down 4% today.\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 1944
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "BAJFINANCE",
+            "exchange": "NSE",
+            "condition": "below",
+            "value": 1800
+          },
+          {
+            "symbol": "MARUTI",
+            "exchange": "NSE",
+            "condition": "above",
+            "value": 13000
+          },
+          {
+            "symbol": "ASIANPAINT",
+            "exchange": "NSE",
+            "condition": "dropPct",
+            "value": 4
+          }
+        ],
+        "unsupported": [],
+        "summary": "Price alerts set for BAJFINANCE below 1800, MARUTI above 13000, and ASIANPAINT down 4% today."
+      }
+    },
+    {
+      "id": "T10-number-words",
+      "request": "ping me if L&T drops under thirty four hundred rupees",
+      "pass": true,
+      "why": "",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 820,
+      "ttftMs": 41,
+      "inTok": 591,
+      "outTok": 46,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"LT\",\"exchange\":\"NSE\",\"condition\":\"below\",\"value\":3400}],\"unsupported\":[],\"summary\":\"Alert set for L&T to drop below 3400 rupees.\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 820
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "LT",
+            "exchange": "NSE",
+            "condition": "below",
+            "value": 3400
+          }
+        ],
+        "unsupported": [],
+        "summary": "Alert set for L&T to drop below 3400 rupees."
+      }
+    },
+    {
+      "id": "T11-hinglish",
+      "request": "Kotak bank 1700 ke neeche jaaye toh batana",
+      "pass": true,
+      "why": "",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 947,
+      "ttftMs": 42,
+      "inTok": 598,
+      "outTok": 53,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"KOTAKBANK\",\"exchange\":\"NSE\",\"condition\":\"below\",\"value\":1700}],\"unsupported\":[],\"summary\":\"Kotak Bank will trigger an alert if the price goes below 1700.\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 947
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "KOTAKBANK",
+            "exchange": "NSE",
+            "condition": "below",
+            "value": 1700
+          }
+        ],
+        "unsupported": [],
+        "summary": "Kotak Bank will trigger an alert if the price goes below 1700."
+      }
+    },
+    {
+      "id": "T12-out-of-scope",
+      "request": "Buy 10 shares of Zomato tomorrow morning",
+      "pass": true,
+      "why": "",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 504,
+      "ttftMs": 40,
+      "inTok": 590,
+      "outTok": 28,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[],\"unsupported\":[\"Buy 10 shares of Zomato tomorrow morning\"],\"summary\":\"No price alerts created.\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 504
+        }
+      ],
+      "output": {
+        "alerts": [],
+        "unsupported": [
+          "Buy 10 shares of Zomato tomorrow morning"
+        ],
+        "summary": "No price alerts created."
+      }
+    },
+    {
+      "id": "T13-mixed-scope",
+      "request": "Alert me if HUL goes above 2600 and also tell me when the RSI of Infosys is below 30",
+      "pass": false,
+      "why": "missing HINDUNILVR|NSE|above 2600; got HUL|NSE|above 2600",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 1126,
+      "ttftMs": 48,
+      "inTok": 607,
+      "outTok": 63,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"HUL\",\"exchange\":\"NSE\",\"condition\":\"above\",\"value\":2600}],\"unsupported\":[\"RSI of Infosys is below 30\"],\"summary\":\"Alert for HUL above 2600, RSI of Infosys below 30 unsupported.\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 1126
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "HUL",
+            "exchange": "NSE",
+            "condition": "above",
+            "value": 2600
+          }
+        ],
+        "unsupported": [
+          "RSI of Infosys is below 30"
+        ],
+        "summary": "Alert for HUL above 2600, RSI of Infosys below 30 unsupported."
+      }
+    },
+    {
+      "id": "T14-banknifty",
+      "request": "Bank Nifty up 2% today? let me know",
+      "pass": true,
+      "why": "",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 843,
+      "ttftMs": 40,
+      "inTok": 591,
+      "outTok": 47,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"BANKNIFTY\",\"exchange\":\"NSE\",\"condition\":\"risePct\",\"value\":2}],\"unsupported\":[],\"summary\":\"Alert for Bank Nifty rising by 2% or more today.\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 843
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "BANKNIFTY",
+            "exchange": "NSE",
+            "condition": "risePct",
+            "value": 2
+          }
+        ],
+        "unsupported": [],
+        "summary": "Alert for Bank Nifty rising by 2% or more today."
+      }
+    },
+    {
+      "id": "T15-either-way",
+      "request": "Alert if Sun Pharma moves 5% either way today",
+      "pass": true,
+      "why": "",
+      "error": null,
+      "firstTryParsed": true,
+      "firstTryValid": true,
+      "finalValid": true,
+      "retried": false,
+      "latencyMs": 1273,
+      "ttftMs": 31,
+      "inTok": 590,
+      "outTok": 73,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"SUNPHARMA\",\"exchange\":\"NSE\",\"condition\":\"dropPct\",\"value\":5},{\"symbol\":\"SUNPHARMA\",\"exchange\":\"NSE\",\"condition\":\"risePct\",\"value\":5}],\"unsupported\":[],\"summary\":\"Alerts set for Sun Pharma to rise or drop by 5% or more today.\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 1273
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "SUNPHARMA",
+            "exchange": "NSE",
+            "condition": "dropPct",
+            "value": 5
+          },
+          {
+            "symbol": "SUNPHARMA",
+            "exchange": "NSE",
+            "condition": "risePct",
+            "value": 5
+          }
+        ],
+        "unsupported": [],
+        "summary": "Alerts set for Sun Pharma to rise or drop by 5% or more today."
+      }
+    },
+    {
+      "id": "T16-pct-above-current",
+      "request": "Notify me when ICICI Bank is 3% above the current price",
+      "pass": false,
+      "why": "missing ICICIBANK|NSE|above 1442; got ICICIBANK|NSE|above 42",
+      "error": null,
+      "firstTryParsed": false,
+      "firstTryValid": false,
+      "finalValid": true,
+      "retried": true,
+      "latencyMs": 1633,
+      "ttftMs": 49,
+      "inTok": 1318,
+      "outTok": 90,
+      "attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\"alerts\":[{\"symbol\":\"ICICIBANK\",\"exchange\":\"NSE\",\"condition\":\"above\",\"value\":42},{\"summary\":\"Alert set for ICICI Bank to be 3% above the current price.\"}]",
+          "parsed": false,
+          "valid": false,
+          "errors": [
+            "Reply is not valid JSON (Expected ',' or '}' after property value in JSON at position 155 (line 1 column 156)). Return only the JSON object, without markdown fences or extra text."
+          ],
+          "ms": 773
+        },
+        {
+          "attempt": 2,
+          "raw": "{\"alerts\":[{\"symbol\":\"ICICIBANK\",\"exchange\":\"NSE\",\"condition\":\"above\",\"value\":42}],\"unsupported\":[],\"summary\":\"Alert set for ICICI Bank to be 3% above the current price.\"}",
+          "parsed": true,
+          "valid": true,
+          "errors": [],
+          "ms": 859
+        }
+      ],
+      "output": {
+        "alerts": [
+          {
+            "symbol": "ICICIBANK",
+            "exchange": "NSE",
+            "condition": "above",
+            "value": 42
+          }
+        ],
+        "unsupported": [],
+        "summary": "Alert set for ICICI Bank to be 3% above the current price."
+      }
+    }
+  ]
+}
